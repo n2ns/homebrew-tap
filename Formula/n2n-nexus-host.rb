@@ -1,17 +1,17 @@
 class N2nNexusHost < Formula
   desc "Host of n2n-nexus: lets Claude Code, Codex, pi and Antigravity conversations find and message each other"
   homepage "https://github.com/n2ns/n2n-nexus"
-  url "https://github.com/n2ns/n2n-nexus/archive/refs/tags/host-v0.22.3.tar.gz"
-  version "0.22.3"
-  sha256 "36d3577080bc114d6912501631a868fcd36e3b424d8273499c78a82ae6c9398f"
+  url "https://github.com/n2ns/n2n-nexus/archive/refs/tags/host-v0.23.0.tar.gz"
+  version "0.23.0"
+  sha256 "b8a54a3528dd9c6ce146d36a4570adf1a0328ea6618f35e0a954e4218040b7a6"
   license "Apache-2.0"
 
-  option "with-nexus-recipe-abbdc0bda2ce956d2de5c81e61cd32b5d1f33f162e69cef4f5c9d5253d0a479d", "Require this release recipe during an automatic update"
+  option "with-nexus-recipe-22b990afa4d0e3f612b11da144309afdcc73074ac369e8a494d586a466a1bbc2", "Require this release recipe during an automatic update"
   depends_on "go" => :build
 
   def install
     expected = ENV["N2N_NEXUS_BREW_RECIPE"]
-    raise "The formula changed during the update" if expected && expected != "abbdc0bda2ce956d2de5c81e61cd32b5d1f33f162e69cef4f5c9d5253d0a479d"
+    raise "The formula changed during the update" if expected && expected != "22b990afa4d0e3f612b11da144309afdcc73074ac369e8a494d586a466a1bbc2"
     system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=#{version}"), "./host/cmd/n2n-nexus-host"
   end
 
